@@ -1,0 +1,5 @@
+load_backend: loaded RPC backend from ~/llama.cpp/b12445/llama-b12445/libggml-rpc.so
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 5700 XT (RADV NAVI10) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 65536 | int dot: 0 | matrix cores: none
+load_backend: loaded Vulkan backend from ~/llama.cpp/b12445/llama-b12445/libggml-vulkan.so
+load_backend: loaded CPU backend from ~/llama.cpp/b12445/llama-b12445/libggml-cpu-haswell.so

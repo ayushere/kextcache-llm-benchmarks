@@ -1,0 +1,20 @@
+# label	hf_repo	file	quant
+# First 10 (18 Nov 2026). Only quants whose weights plus KV cache fit 8 GB VRAM with -ngl 99.
+Qwen3.5 4B	unsloth/Qwen3.5-4B-GGUF	Qwen3.5-4B-Q4_K_M.gguf	Q4_K_M
+Qwen3.5 9B	unsloth/Qwen3.5-9B-GGUF	Qwen3.5-9B-Q4_K_M.gguf	Q4_K_M
+Llama 3.1 8B Instruct	bartowski/Meta-Llama-3.1-8B-Instruct-GGUF	Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf	Q4_K_M
+Gemma 3 4B it	unsloth/gemma-3-4b-it-GGUF	gemma-3-4b-it-Q4_K_M.gguf	Q4_K_M
+Phi-4 mini instruct	unsloth/Phi-4-mini-instruct-GGUF	Phi-4-mini-instruct-Q4_K_M.gguf	Q4_K_M
+Mistral 7B Instruct v0.3	bartowski/Mistral-7B-Instruct-v0.3-GGUF	Mistral-7B-Instruct-v0.3-Q4_K_M.gguf	Q4_K_M
+LFM3 1.7B	LiquidAI/LFM3-1.7B-GGUF	LFM3-1.7B-Q4_K_M.gguf	Q4_K_M
+Ternary Bonsai 2 9B	prism-ml/Ternary-Bonsai-2-9B-gguf	Ternary-Bonsai-2-9B-Q2_0.gguf	Q2_0
+DeepSeek-R1 Distill Qwen 7B	bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF	DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf	Q4_K_M
+Qwen3 14B	unsloth/Qwen3-14B-GGUF	Qwen3-14B-Q3_K_S.gguf	Q3_K_S
+Huihui Qwen3.5 9B abliterated	mradermacher/Huihui-Qwen3.5-9B-abliterated-GGUF	Huihui-Qwen3.5-9B-abliterated.Q4_K_M.gguf	Q4_K_M
+Huihui Gemma 4 E4B it abliterated	mradermacher/Huihui-gemma-4-E4B-it-abliterated-GGUF	Huihui-gemma-4-E4B-it-abliterated.Q4_K_M.gguf	Q4_K_M
+Huihui Qwen3 8B abliterated v2	mradermacher/Huihui-Qwen3-8B-abliterated-v2-GGUF	Huihui-Qwen3-8B-abliterated-v2.Q4_K_M.gguf	Q4_K_M
+Dolphin 3.0 Llama 3.1 8B	bartowski/Dolphin3.0-Llama3.1-8B-GGUF	Dolphin3.0-Llama3.1-8B-Q4_K_M.gguf	Q4_K_M
+Hermes 3 Llama 3.1 8B	NousResearch/Hermes-3-Llama-3.1-8B-GGUF	Hermes-3-Llama-3.1-8B.Q4_K_M.gguf	Q4_K_M
+Mistral NeMo 12B Abliterated	mradermacher/Mistral-NeMo-12B-Abliterated-GGUF	Mistral-NeMo-12B-Abliterated.Q3_K_M.gguf	Q3_K_M
+Llama 3.1 8B Instruct abliterated	mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated-GGUF	meta-llama-3.1-8b-instruct-abliterated.Q4_K_M.gguf	Q4_K_M
+Qwen3 4B Instruct 2507 abliterated	mradermacher/Huihui-Qwen3-4B-Instruct-2507-abliterated-GGUF	Huihui-Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf	Q4_K_M
