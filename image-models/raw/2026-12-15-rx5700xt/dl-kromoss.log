@@ -1,0 +1,13 @@
+ok LICENSE (0.00 GB) gitsha1 verified
+ok README.md (0.00 GB) gitsha1 verified
+ok diffusion_models/kromoss_int8_convrot_OPD-priming.safetensors (5.41 GB) sha256 verified
+ok experimental/opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors (1.19 GB) sha256 verified
+ok vae/flux2-vae_small.safetensors (0.25 GB) sha256 verified
+ok tokenizer/tokenizer.json (0.02 GB) sha256 verified
+ok tokenizer/tokenizer_config.json (0.00 GB) gitsha1 verified
+ok text_encoder/config.json (0.00 GB) gitsha1 verified
+ok text_encoder/model.safetensors.index.json (0.00 GB) gitsha1 verified
+ok text_encoder/model-00001-of-00004.safetensors (4.97 GB) sha256 verified
+ok text_encoder/model-00002-of-00004.safetensors (4.99 GB) sha256 verified
+ok text_encoder/model-00003-of-00004.safetensors (4.95 GB) sha256 verified
+ok text_encoder/model-00004-of-00004.safetensors (1.87 GB) sha256 verified

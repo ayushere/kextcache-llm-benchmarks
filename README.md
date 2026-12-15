@@ -1,6 +1,6 @@
 # Kextcache local LLM benchmarks
 
-Measured llama.cpp speed and memory use for open GGUF models on one consumer AMD GPU, plus a small over-refusal test on stock vs abliterated models. This is the data behind https://kextcache.com/local-llm-benchmarks/.
+Measured llama.cpp speed and memory use for open GGUF models on one consumer AMD GPU, plus a small over-refusal test on stock vs abliterated models and, since 15 Dec 2026, text-to-image speed and memory with stable-diffusion.cpp (`image-models/`). This is the data behind https://kextcache.com/local-llm-benchmarks/.
 
 Every number here comes from a real run. The raw `llama-bench` JSON and stderr for each run are included, so you can check any row of the CSVs against the run that produced it.
 
@@ -23,6 +23,7 @@ The data is CC BY 4.0 (`LICENSE-DATA`): use it for anything, including commercia
 | `refusal/` | The over-refusal runner, probes, classifier and its self-check |
 | `kcbench/` | A one-model runner anyone can use to produce a comparable run, and `schema.json` for its output |
 | `bench-README.md`, `refusal/README.md`, `kcbench/README.md` | The detailed notes for each runner |
+| `image-models/` | Text-to-image speed and memory at 1024×1024 with stable-diffusion.cpp (FLUX.2 klein 4B, Z-Image, Kromoss), added 15 Dec 2026, with its own README, raw logs and scripts |
 
 ## Hardware
 

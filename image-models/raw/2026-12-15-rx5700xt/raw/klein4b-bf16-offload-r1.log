@@ -1,0 +1,86 @@
+[V] version: stable-diffusion.cpp version unknown, commit bb5af6a --- main.cpp:607
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 5700 XT (RADV NAVI10) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 65536 | int dot: 0 | matrix cores: none
+load_backend: loaded Vulkan backend from ~/sdcpp/rel/libggml-vulkan.so
+load_backend: loaded CPU backend from ~/sdcpp/rel/libggml-cpu-haswell.so
+[V] System Info: 
+   SSE3 = 1 |    SSSE3 = 1 |    AVX = 1 |    AVX2 = 1 |    F16C = 1 |    FMA = 1 |    BMI2 = 1 |    OPENMP = 1 |    REPACK = 1 |  --- main.cpp:608
+[V] parse '~/kc-dl-img/klein/flux-2-klein-4b.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] Detected model family: Flux.2 klein (flux-2-klein-4b.safetensors) --- generation.cpp:139
+[V] parse '~/kc-dl-img/klein/flux-2-klein-4b.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[V] Initializing backend: Vulkan0 --- ggml_extend_backend.cpp:563
+[V] Initializing backend: CPU --- ggml_extend_backend.cpp:563
+[V] flux: depth = 5, depth_single_blocks = 20, guidance_embed = false, context_in_dim = 7680, hidden_size = 3072, num_heads = 24 --- flux.hpp:186
+[I] flash attention auto: Vulkan0 -> off (probe: normal 2.046 ms, flash 1.996 ms) --- flash_attn.cpp:112
+[W] conv2d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[W] conv3d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[I] Diffusion model weights: 7392.03 MiB --- model_runtime.cpp:506
+[V] parse '~/kc-dl-img/klein/text_encoder/model.safetensors.index.json' using safetensors index format, prefix = '' --- model_loader.cpp:227
+[V] parse '~/kc-dl-img/klein/text_encoder/model-00001-of-00002.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:335
+[V] parse '~/kc-dl-img/klein/text_encoder/model-00002-of-00002.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:335
+[V] llm: num_layers = 36, vocab_size = 151936, hidden_size = 2560, intermediate_size = 9728 --- llm.hpp:460
+[I] Conditioner model weights: 7672.62 MiB --- model_runtime.cpp:506
+[V] parse '~/kc-dl-img/klein/vae/diffusion_pytorch_model.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[V] vae decoder: ch = 128 --- auto_encoder_kl.hpp:529
+[I] VAE weights: 160.43 MiB --- model_runtime.cpp:506
+[V] auto-fit plan: 3 models, 3 phases, 13905.71 MiB RAM for weights --- run_plan.cpp:77
+[V]   Vulkan0: available weight/compute budget 7662.36 MiB --- run_plan.cpp:79
+[V]   load_dit: 7392.03 MiB params, compute Vulkan0, params CPU --- run_plan.cpp:85
+[V]   load_text_encoder: 7672.62 MiB params, compute Vulkan0, params CPU --- run_plan.cpp:85
+[V]   load_vae: 160.43 MiB params, compute Vulkan0, params CPU --- run_plan.cpp:85
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:98
+[V]   phase sample: load_dit --- run_plan.cpp:98
+[V]   phase vae_decode: load_vae --- run_plan.cpp:98
+[V] parse '<|im_start|>user\nA quiet alpine lake at sunrise, pine forest on the shore, mist over the water, snow-capped mountains in the distance, landscape photograph<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n' to [['<|im_start|>user\n', 1], ['A quiet alpine lake at sunrise, pine forest on the shore, mist over the water, snow-capped mountains in the distance, landscape photograph', 1], ['<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n', 1], ] --- llm_conditioner.cpp:344
+[V] split prompt "<|im_start|>user\n" to 3 tokens ["<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "A quiet alpine lake at sunrise, pine forest on the shore, mist over the water, snow-capped mountains in the distance, landscape photograph" to 29 tokens ["A", "Ġquiet", "Ġal", "pine", "Ġlake", "Ġat", "Ġsunrise", ",", "Ġpine", "Ġforest", "Ġon", "Ġthe", "Ġshore", ",", "Ġmist", "Ġover", "Ġthe", "Ġwater", ",", "Ġsnow", "-c", "apped", "Ġmountains", "Ġin", "Ġthe", "Ġdistance", ",", "Ġlandscape", "Ġphotograph", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n" to 9 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", "<think>", "ĊĊ", "</think>", "ĊĊ", ] --- bpe_tokenizer.cpp:245
+[V] qwen3 build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:693
+[I] loading 229/229 tensors from ~/kc-dl-img/klein/text_encoder/model-00001-of-00002.safetensors --- model_loader.cpp:1256
+  |#                                                 |   4/298 -   0.00MB/s[K  |##                                                |  11/298 -  25.05MB/s[K  |###                                               |  12/298 - 131.28MB/s[K  |####                                              |  19/298 - 241.30MB/s[K  |####                                              |  21/298 - 246.59MB/s[K  |####                                              |  22/298 - 197.32MB/s[K  |#####                                             |  24/298 - 220.67MB/s[K  |######                                            |  34/298 - 292.67MB/s[K  |######                                            |  34/298 - 256.11MB/s[K  |#######                                           |  38/298 - 267.93MB/s[K  |#######                                           |  41/298 - 264.89MB/s[K  |########                                          |  43/298 - 283.98MB/s[K  |#########                                         |  49/298 - 303.93MB/s[K  |#########                                         |  52/298 - 295.95MB/s[K  |##########                                        |  55/298 - 276.61MB/s[K  |##########                                        |  56/298 - 274.00MB/s[K  |###########                                       |  64/298 - 300.61MB/s[K  |###########                                       |  65/298 - 284.41MB/s[K  |############                                      |  67/298 - 274.17MB/s[K  |#############                                     |  73/298 - 303.80MB/s[K  |#############                                     |  75/298 - 288.62MB/s[K  |#############                                     |  77/298 - 276.08MB/s[K  |##############                                    |  78/298 - 268.02MB/s[K  |##############                                    |  83/298 - 282.44MB/s[K  |###############                                   |  86/298 - 280.57MB/s[K  |###############                                   |  88/298 - 270.35MB/s[K  |###############                                   |  89/298 - 263.81MB/s[K  |################                                  |  93/298 - 272.55MB/s[K  |#################                                 |  96/298 - 266.39MB/s[K  |#################                                 |  97/298 - 265.40MB/s[K  |##################                                | 102/298 - 276.54MB/s[K  |##################                                | 106/298 - 276.05MB/s[K  |###################                               | 109/298 - 271.33MB/s[K  |###################                               | 110/298 - 263.11MB/s[K  |####################                              | 116/298 - 280.00MB/s[K  |####################                              | 119/298 - 274.86MB/s[K  |#####################                             | 122/298 - 370.90MB/s[K  |######################                            | 127/298 - 377.09MB/s[K  |#######################                           | 133/298 - 376.71MB/s[K  |#######################                           | 133/298 - 367.06MB/s[K  |########################                          | 139/298 - 378.76MB/s[K  |#########################                         | 144/298 - 372.58MB/s[K  |#########################                         | 145/298 - 364.31MB/s[K  |#########################                         | 148/298 - 366.01MB/s[K  |##########################                        | 152/298 - 368.48MB/s[K  |###########################                       | 156/298 - 363.63MB/s[K  |############################                      | 162/298 - 368.23MB/s[K  |############################                      | 163/298 - 360.93MB/s[K  |#############################                     | 167/298 - 358.10MB/s[K  |#############################                     | 172/298 - 365.29MB/s[K  |##############################                    | 174/298 - 358.49MB/s[K  |##############################                    | 177/298 - 360.77MB/s[K  |###############################                   | 184/298 - 363.21MB/s[K  |################################                  | 185/298 - 356.36MB/s[K  |################################                  | 189/298 - 356.47MB/s[K  |#################################                 | 194/298 - 360.44MB/s[K  |##################################                | 197/298 - 358.70MB/s[K  |##################################                | 200/298 - 357.01MB/s[K  |###################################               | 205/298 - 358.37MB/s[K  |###################################               | 207/298 - 352.72MB/s[K  |#####################################             | 215/298 - 362.46MB/s[K  |#####################################             | 218/298 - 356.93MB/s[K  |#####################################             | 220/298 - 351.58MB/s[K  |######################################            | 225/298 - 356.71MB/s[K  |######################################            | 226/298 - 351.14MB/s[K  |#######################################           | 229/298 - 360.54MB/s[K
+[I] loading 69/169 tensors from ~/kc-dl-img/klein/text_encoder/model-00002-of-00002.safetensors --- model_loader.cpp:1256
+  |#######################################           | 232/298 - 360.54MB/s[K  |#########################################         | 239/298 - 355.13MB/s[K  |#########################################         | 241/298 - 350.25MB/s[K  |#########################################         | 242/298 - 345.16MB/s[K  |##########################################        | 249/298 - 355.63MB/s[K  |###########################################       | 253/298 - 352.01MB/s[K  |###########################################       | 254/298 - 347.43MB/s[K  |############################################      | 258/298 - 345.74MB/s[K  |############################################      | 262/298 - 350.72MB/s[K  |#############################################     | 265/298 - 346.36MB/s[K  |##############################################    | 272/298 - 354.17MB/s[K  |##############################################    | 274/298 - 349.55MB/s[K  |###############################################   | 277/298 - 346.66MB/s[K  |################################################  | 281/298 - 348.61MB/s[K  |################################################# | 287/298 - 348.79MB/s[K  |################################################# | 287/298 - 344.46MB/s[K  |##################################################| 295/298 - 351.70MB/s[K  |##################################################| 298/298 - 350.73MB/s[K
+[I] loading tensors completed, taking 16.93s (read: 16.76s, memcpy: 0.00s, convert: 0.00s, copy_to_backend: 0.00s) --- model_loader.cpp:1520
+[V] weight residency prepared params backend buffers (5939.93 MB, 298 tensors, 1 blocks, RAM) on CPU --- residency.cpp:397
+[V] model prefetch: queued 3990.03 MiB in 9 batches for phase 2 (3993.98 MiB budget) --- prefetcher.cpp:185
+[V] weight residency staged compute params (5939.93 MB, 298 tensors, 6 blocks) to Vulkan0, taking 1.59s --- residency.cpp:816
+[V] qwen3 compute buffer size: 61.00 MB(VRAM) on Vulkan0 (peak across 1 segment) --- execution_engine.cpp:850
+[V] qwen3 compute buffer size: 1.02 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:850
+[V] conditioning cache stored (1/4) --- conditioning_cache.h:131
+[V] free compute buffer: 61.00 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 1.02 MB(RAM) on CPU --- compute_workspace.cpp:387
+[I] encode_prompt completed in 20.30 s --- executor.cpp:22
+[I] running in Flux FLOW mode --- denoising_parameterization.cpp:72
+[I] get_sigmas with Flux2 scheduler --- denoiser.hpp:1188
+[V] Flux2 scheduler: image_seq_len=4096, steps=4, mu=2.291 --- denoiser.hpp:885
+[I] sampling started: method=euler, steps=4 --- sampling.cpp:59
+[V] flux build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:693
+[V] model prefetch: phase 2 summary: queued 3990.03 MiB, completed 1011.03 MiB, incomplete 2979.00 MiB --- prefetcher.cpp:209
+[V] model prefetch: queued 94.72 MiB in 1 batch for phase 3 (5585.70 MiB budget) --- prefetcher.cpp:185
+[V] free compute buffer: 17.00 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 17.00 MB(RAM) on CPU --- compute_workspace.cpp:387
+[V] free compute buffer: 2374.65 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 4.50 MB(RAM) on CPU --- compute_workspace.cpp:387
+[V] free compute buffer: 2374.73 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 4.50 MB(RAM) on CPU --- compute_workspace.cpp:387
+[V] flux compute buffer size: 2758.58 MB(VRAM) on Vulkan0 (peak across 27 segments) --- execution_engine.cpp:850
+[V] flux compute buffer size: 17.00 MB(RAM) on CPU (peak across 27 segments) --- execution_engine.cpp:850
+[V] flux segmented execution (first graph, 27 segments), 5877.00 MiB read from model files, 7392.03 MiB uploaded --- run_events.cpp:58
+  |============>                                     | 1/4 -  18.38s/it - ETA 00:55[K[V] flux build cached graph cut plan done (taking 3 ms) --- ggml_graph_cut.cpp:693
+  |=========================>                        | 2/4 -   7.65s/it - ETA 00:26[K  |=====================================>            | 3/4 -   7.64s/it - ETA 00:11[K  |==================================================| 4/4 -   7.48s/it[K
+[V] free compute buffer: 2758.58 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 17.00 MB(RAM) on CPU --- compute_workspace.cpp:387
+[I] sample completed in 41.16 s --- executor.cpp:22
+[V] vae build cached graph cut plan done (taking 0 ms) --- ggml_graph_cut.cpp:693
+[V] model prefetch: phase 3 summary: queued 94.72 MiB, completed 94.72 MiB, incomplete 0.00 MiB --- prefetcher.cpp:209
+[V] weight residency staged compute params ( 94.72 MB, 140 tensors, 1 blocks) to Vulkan0, taking 0.03s --- residency.cpp:816
+[W] ggml: ggml_vulkan: Failed to allocate pinned memory
+[V] vae compute buffer size: 5853.00 MB(VRAM) on Vulkan0 (peak across 1 segment) --- execution_engine.cpp:850
+[V] vae compute buffer size: 5635.13 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:850
+[V] free compute buffer: 5853.00 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 5635.13 MB(RAM) on CPU --- compute_workspace.cpp:387
+[I] vae_decode completed in 30.34 s --- executor.cpp:22
+[I] DGL execution completed in 92.42 s --- executor.cpp:22
+[I] save result image 0 to '~/bench/img-2026-12-15/img/klein4b-bf16-offload-r1.png' (success) --- main.cpp:481
+[I] 1/1 images saved --- main.cpp:557

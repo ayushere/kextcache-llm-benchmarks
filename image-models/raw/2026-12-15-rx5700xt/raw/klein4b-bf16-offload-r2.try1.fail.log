@@ -1,0 +1,21 @@
+[V] version: stable-diffusion.cpp version unknown, commit bb5af6a --- main.cpp:607
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 5700 XT (RADV NAVI10) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 65536 | int dot: 0 | matrix cores: none
+load_backend: loaded Vulkan backend from ~/sdcpp/rel/libggml-vulkan.so
+load_backend: loaded CPU backend from ~/sdcpp/rel/libggml-cpu-haswell.so
+[V] System Info: 
+   SSE3 = 1 |    SSSE3 = 1 |    AVX = 1 |    AVX2 = 1 |    F16C = 1 |    FMA = 1 |    BMI2 = 1 |    OPENMP = 1 |    REPACK = 1 |  --- main.cpp:608
+[V] parse '~/kc-dl-img/klein/flux-2-klein-4b.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] Detected model family: Flux.2 klein (flux-2-klein-4b.safetensors) --- generation.cpp:139
+[V] parse '~/kc-dl-img/klein/flux-2-klein-4b.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[V] Initializing backend: Vulkan0 --- ggml_extend_backend.cpp:563
+[V] Initializing backend: CPU --- ggml_extend_backend.cpp:563
+[V] flux: depth = 5, depth_single_blocks = 20, guidance_embed = false, context_in_dim = 7680, hidden_size = 3072, num_heads = 24 --- flux.hpp:186
+[I] flash attention auto: Vulkan0 -> off (probe: normal 2.054 ms, flash 2.018 ms) --- flash_attn.cpp:112
+[W] conv2d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[W] conv3d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[I] Diffusion model weights: 7392.03 MiB --- model_runtime.cpp:506
+[V] parse '~/kc-dl-img/klein/text_encoder/model.safetensors.index.json' using safetensors index format, prefix = '' --- model_loader.cpp:227
+[V] parse '~/kc-dl-img/klein/text_encoder/model-00001-of-00002.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:335
+[V] parse '~/kc-dl-img/klein/text_encoder/model-00002-of-00002.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:335
+[V] llm: num_layers = 36, vocab_size = 151936, hidden_size = 2560, intermediate_size = 9728 --- llm.hpp:460

@@ -1,0 +1,62 @@
+[V] version: stable-diffusion.cpp version unknown, commit bb5af6a --- main.cpp:607
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 5700 XT (RADV NAVI10) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 65536 | int dot: 0 | matrix cores: none
+load_backend: loaded Vulkan backend from ~/sdcpp/rel/libggml-vulkan.so
+load_backend: loaded CPU backend from ~/sdcpp/rel/libggml-cpu-haswell.so
+[V] System Info: 
+   SSE3 = 1 |    SSSE3 = 1 |    AVX = 1 |    AVX2 = 1 |    F16C = 1 |    FMA = 1 |    BMI2 = 1 |    OPENMP = 1 |    REPACK = 1 |  --- main.cpp:608
+[V] parse '~/kc-dl-img/kromoss/diffusion_models/kromoss_int8_convrot_OPD-priming.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] Detected model family: MOSS-Image (kromoss_int8_convrot_OPD-priming.safetensors) --- generation.cpp:139
+[V] parse '~/kc-dl-img/kromoss/experimental/opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[V] parse '~/kc-dl-img/kromoss/diffusion_models/kromoss_int8_convrot_OPD-priming.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[V] Initializing backend: Vulkan0 --- ggml_extend_backend.cpp:563
+[V] Initializing backend: CPU --- ggml_extend_backend.cpp:563
+[V] moss_image: dim = 3072, ffn_dim = 8192, depth = 42, head_dim = 128 --- moss_image.hpp:51
+[I] flash attention auto: Vulkan0 -> on (probe: normal 2.466 ms, flash 2.125 ms) --- flash_attn.cpp:112
+[W] conv2d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[W] conv3d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[I] Diffusion model weights: 5163.55 MiB --- model_runtime.cpp:506
+[V] parse '~/kc-dl-img/kromoss/qwen3.5-9b-te-textonly-q4_K.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=426, metadata_kv_count=2 --- gguf_reader_ext.h:224
+[V] llm: num_layers = 32, vocab_size = 248320, hidden_size = 4096, intermediate_size = 12288 --- llm.hpp:460
+[W] no vision weights detected, vision disabled --- llm.hpp:466
+[I] using external tokenizer (main): ~/kc-dl-img/kromoss/tokenizer/tokenizer.json --- tokenizer_config.cpp:65
+[I] Conditioner model weights: 4261.05 MiB --- model_runtime.cpp:506
+[V] parse '~/kc-dl-img/kromoss/vae/flux2-vae_small.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[V] vae decoder: ch = 96 --- auto_encoder_kl.hpp:529
+[I] VAE weights: 122.20 MiB --- model_runtime.cpp:506
+[V] auto-fit plan: 3 models, 3 phases, 13982.11 MiB RAM for weights --- run_plan.cpp:77
+[V]   Vulkan0: available weight/compute budget 7662.36 MiB --- run_plan.cpp:79
+[V]   load_dit: 5163.55 MiB params, compute Vulkan0, params CPU --- run_plan.cpp:85
+[V]   load_text_encoder: 4261.05 MiB params, compute Vulkan0, params CPU --- run_plan.cpp:85
+[V]   load_vae: 122.20 MiB params, compute Vulkan0, params CPU --- run_plan.cpp:85
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:98
+[V]   phase sample: load_dit --- run_plan.cpp:98
+[V]   phase vae_decode: load_vae --- run_plan.cpp:98
+[V] moss_image: dim = 3072, ffn_dim = 8192, depth = 42, head_dim = 128 --- moss_image.hpp:51
+[I] Diffusion model weights: 5163.55 MiB --- model_runtime.cpp:506
+[V] parse '~/kc-dl-img/kromoss/experimental/opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[V] LoRA '~/kc-dl-img/kromoss/experimental/opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors' uses metadata alpha 128 when tensor alpha/scale is absent --- lora.hpp:126
+[I] LoRA apply mode: forward --- lora.cpp:151
+[V] parse '<|im_start|>user\nA quiet alpine lake at sunrise, pine forest on the shore, mist over the water, snow-capped mountains in the distance, landscape photograph <|im_end|>\n<|im_start|>assistant\n<think>\n' to [['<|im_start|>user\n', 1], ['A quiet alpine lake at sunrise, pine forest on the shore, mist over the water, snow-capped mountains in the distance, landscape photograph ', 1], ['<|im_end|>\n<|im_start|>assistant\n<think>\n', 1], ] --- llm_conditioner.cpp:344
+[V] split prompt "<|im_start|>user\n" to 3 tokens ["<|im_start|>", "user", "Ċ", ] --- hf_tokenizer.cpp:739
+[V] split prompt "A quiet alpine lake at sunrise, pine forest on the shore, mist over the water, snow-capped mountains in the distance, landscape photograph " to 30 tokens ["A", "Ġquiet", "Ġal", "pine", "Ġlake", "Ġat", "Ġsunrise", ",", "Ġpine", "Ġforest", "Ġon", "Ġthe", "Ġshore", ",", "Ġmist", "Ġover", "Ġthe", "Ġwater", ",", "Ġsnow", "-c", "apped", "Ġmountains", "Ġin", "Ġthe", "Ġdistance", ",", "Ġlandscape", "Ġphotograph", "Ġ", ] --- hf_tokenizer.cpp:739
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n<think>\n" to 7 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", "<think>", "Ċ", ] --- hf_tokenizer.cpp:739
+[V] qwen3.5 build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:693
+[I] loading 426/426 tensors from ~/kc-dl-img/kromoss/qwen3.5-9b-te-textonly-q4_K.gguf --- model_loader.cpp:1256
+  |#                                                 |   4/426 -   0.00MB/s[K  |##############                                    | 117/426 -   4.17GB/s[K  |###########################                       | 230/426 -   4.54GB/s[K  |##############################################    | 389/426 -   6.10GB/s[K  |##################################################| 426/426 -   5.14GB/s[K
+[I] loading tensors completed, taking 0.81s (read: 0.65s, memcpy: 0.00s, convert: 0.01s, copy_to_backend: 0.00s) --- model_loader.cpp:1520
+[V] weight residency prepared params backend buffers (4261.05 MB, 426 tensors, 1 blocks, RAM) on CPU --- residency.cpp:397
+[V] weight residency staged compute params (4261.05 MB, 426 tensors, 5 blocks) to Vulkan0, taking 1.01s --- residency.cpp:816
+[V] qwen3.5 compute buffer size: 0.02 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:850
+[V] qwen3.5 compute buffer size: 9.66 MB(VRAM) on Vulkan0 (peak across 1 segment) --- execution_engine.cpp:850
+[V] conditioning cache stored (1/4) --- conditioning_cache.h:131
+[V] free compute buffer: 9.66 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 0.02 MB(RAM) on CPU --- compute_workspace.cpp:387
+[I] encode_prompt completed in 2.01 s --- executor.cpp:22
+[I] running in FLOW mode --- denoising_parameterization.cpp:67
+[I] get_sigmas with Simple scheduler --- denoiser.hpp:1159
+[I] sampling started: method=euler, steps=8 --- sampling.cpp:59
+[V] MOSS-Image build cached graph cut plan done (taking 4 ms) --- ggml_graph_cut.cpp:693
+[V] model prefetch: queued 54.49 MiB in 1 batch for phase 3 (6385.39 MiB budget) --- prefetcher.cpp:185

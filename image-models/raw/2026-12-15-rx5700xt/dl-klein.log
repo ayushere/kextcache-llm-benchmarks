@@ -1,0 +1,9 @@
+ok LICENSE.md (0.00 GB) gitsha1 verified
+ok README.md (0.00 GB) gitsha1 verified
+ok flux-2-klein-4b.safetensors (7.75 GB) sha256 verified
+ok vae/config.json (0.00 GB) gitsha1 verified
+ok vae/diffusion_pytorch_model.safetensors (0.17 GB) sha256 verified
+ok text_encoder/config.json (0.00 GB) gitsha1 verified
+ok text_encoder/model.safetensors.index.json (0.00 GB) gitsha1 verified
+ok text_encoder/model-00001-of-00002.safetensors (4.97 GB) sha256 verified
+ok text_encoder/model-00002-of-00002.safetensors (3.08 GB) sha256 verified

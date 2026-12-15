@@ -1,0 +1,41 @@
+[2026-12-15T04:21:38Z] [klein4b-bf16-offload-r1] try 1 seed 1 prompt 0: --diffusion-model ~/kc-dl-img/klein/flux-2-klein-4b.safetensors --vae ~/kc-dl-img/klein/vae/diffusion_pytorch_model.safetensors --llm ~/kc-dl-img/klein/text_encoder/model.safetensors.index.json --cfg-scale 1.0 --steps 4 --offload-to-cpu
+[2026-12-15T04:23:12Z] ok klein4b-bf16-offload-r1 wall 93.6s vram 7574 gtt 1908 rss 7768
+[2026-12-15T04:23:27Z] [klein4b-bf16-offload-r2] try 1 seed 2 prompt 1: --diffusion-model ~/kc-dl-img/klein/flux-2-klein-4b.safetensors --vae ~/kc-dl-img/klein/vae/diffusion_pytorch_model.safetensors --llm ~/kc-dl-img/klein/text_encoder/model.safetensors.index.json --cfg-scale 1.0 --steps 4 --offload-to-cpu
+~/sdcpp/kc-img.sh: line 50: 329968 Segmentation fault      "$SD" "$@" -W 1024 -H 1024 -s "$i" -p "${P[$k]}${PSUFFIX:-}" -o "$OUT/img/$rt.png" -v < /dev/null > "$OUT/raw/$rt.log" 2>&1
+[2026-12-15T04:23:29Z] FAILED klein4b-bf16-offload-r2 rc=139 (wall 0.2s)
+[2026-12-15T04:23:44Z] [klein4b-bf16-offload-r2] try 2 seed 2 prompt 1: --diffusion-model ~/kc-dl-img/klein/flux-2-klein-4b.safetensors --vae ~/kc-dl-img/klein/vae/diffusion_pytorch_model.safetensors --llm ~/kc-dl-img/klein/text_encoder/model.safetensors.index.json --cfg-scale 1.0 --steps 4 --offload-to-cpu
+[2026-12-15T04:25:04Z] ok klein4b-bf16-offload-r2 wall 79.2s vram 7268 gtt 1908 rss 8092
+[2026-12-15T04:25:19Z] [klein4b-bf16-offload-r3] try 1 seed 3 prompt 2: --diffusion-model ~/kc-dl-img/klein/flux-2-klein-4b.safetensors --vae ~/kc-dl-img/klein/vae/diffusion_pytorch_model.safetensors --llm ~/kc-dl-img/klein/text_encoder/model.safetensors.index.json --cfg-scale 1.0 --steps 4 --offload-to-cpu
+[2026-12-15T04:26:42Z] ok klein4b-bf16-offload-r3 wall 82.6s vram 7502 gtt 1908 rss 7760
+[2026-12-15T04:26:42Z] DONE klein4b-bf16-offload
+[2026-12-15T04:26:42Z] undervolt re-applied
+[2026-12-15T04:26:58Z] [klein4b-bf16-offload-vaetile-r1] try 1 seed 1 prompt 0: --diffusion-model ~/kc-dl-img/klein/flux-2-klein-4b.safetensors --vae ~/kc-dl-img/klein/vae/diffusion_pytorch_model.safetensors --llm ~/kc-dl-img/klein/text_encoder/model.safetensors.index.json --cfg-scale 1.0 --steps 4 --offload-to-cpu --vae-tiling
+[2026-12-15T04:28:03Z] ok klein4b-bf16-offload-vaetile-r1 wall 63.7s vram 7502 gtt 898 rss 7760
+[2026-12-15T04:28:18Z] [klein4b-bf16-offload-vaetile-r2] try 1 seed 2 prompt 1: --diffusion-model ~/kc-dl-img/klein/flux-2-klein-4b.safetensors --vae ~/kc-dl-img/klein/vae/diffusion_pytorch_model.safetensors --llm ~/kc-dl-img/klein/text_encoder/model.safetensors.index.json --cfg-scale 1.0 --steps 4 --offload-to-cpu --vae-tiling
+~/sdcpp/kc-img.sh: line 50: 337439 Segmentation fault      "$SD" "$@" -W 1024 -H 1024 -s "$i" -p "${P[$k]}${PSUFFIX:-}" -o "$OUT/img/$rt.png" -v < /dev/null > "$OUT/raw/$rt.log" 2>&1
+[2026-12-15T04:28:19Z] FAILED klein4b-bf16-offload-vaetile-r2 rc=139 (wall 0.4s)
+[2026-12-15T04:28:34Z] [klein4b-bf16-offload-vaetile-r2] try 2 seed 2 prompt 1: --diffusion-model ~/kc-dl-img/klein/flux-2-klein-4b.safetensors --vae ~/kc-dl-img/klein/vae/diffusion_pytorch_model.safetensors --llm ~/kc-dl-img/klein/text_encoder/model.safetensors.index.json --cfg-scale 1.0 --steps 4 --offload-to-cpu --vae-tiling
+~/sdcpp/kc-img.sh: line 50: 337823 Segmentation fault      "$SD" "$@" -W 1024 -H 1024 -s "$i" -p "${P[$k]}${PSUFFIX:-}" -o "$OUT/img/$rt.png" -v < /dev/null > "$OUT/raw/$rt.log" 2>&1
+[2026-12-15T04:28:35Z] FAILED klein4b-bf16-offload-vaetile-r2 rc=139 (wall 0.4s)
+[2026-12-15T04:28:50Z] [klein4b-bf16-offload-vaetile-r3] try 1 seed 3 prompt 2: --diffusion-model ~/kc-dl-img/klein/flux-2-klein-4b.safetensors --vae ~/kc-dl-img/klein/vae/diffusion_pytorch_model.safetensors --llm ~/kc-dl-img/klein/text_encoder/model.safetensors.index.json --cfg-scale 1.0 --steps 4 --offload-to-cpu --vae-tiling
+[2026-12-15T04:29:55Z] ok klein4b-bf16-offload-vaetile-r3 wall 63.6s vram 7268 gtt 898 rss 7764
+[2026-12-15T04:29:55Z] DONE klein4b-bf16-offload-vaetile
+[2026-12-15T04:29:55Z] undervolt re-applied
+[2026-12-15T04:30:10Z] [klein4b-bf16-nooffload-r1] try 1 seed 1 prompt 0: --diffusion-model ~/kc-dl-img/klein/flux-2-klein-4b.safetensors --vae ~/kc-dl-img/klein/vae/diffusion_pytorch_model.safetensors --llm ~/kc-dl-img/klein/text_encoder/model.safetensors.index.json --cfg-scale 1.0 --steps 4
+[2026-12-15T04:31:27Z] ok klein4b-bf16-nooffload-r1 wall 76.0s vram 7502 gtt 1908 rss 5113
+[2026-12-15T04:31:27Z] DONE klein4b-bf16-nooffload
+[2026-12-15T04:31:27Z] undervolt re-applied
+[2026-12-15T04:31:43Z] [zimage-q8-offload-smoke-r1] try 1 seed 1 prompt 0: --diffusion-model ~/kc-dl-img/zimage/transformer/diffusion_pytorch_model.safetensors.index.json --vae ~/kc-dl-img/zimage/vae/diffusion_pytorch_model.safetensors --llm ~/kc-dl-img/zimage/text_encoder/model.safetensors.index.json --tensor-type-rules ^text_encoders\.=q8_0,^model\.diffusion_model\.=q8_0 --cfg-scale 4.0 --steps 28 --offload-to-cpu
+[2026-12-15T04:31:44Z] FAILED zimage-q8-offload-smoke-r1 rc=1 (wall 0.2s)
+[2026-12-15T04:31:59Z] [zimage-q8-offload-smoke-r1] try 2 seed 1 prompt 0: --diffusion-model ~/kc-dl-img/zimage/transformer/diffusion_pytorch_model.safetensors.index.json --vae ~/kc-dl-img/zimage/vae/diffusion_pytorch_model.safetensors --llm ~/kc-dl-img/zimage/text_encoder/model.safetensors.index.json --tensor-type-rules ^text_encoders\.=q8_0,^model\.diffusion_model\.=q8_0 --cfg-scale 4.0 --steps 28 --offload-to-cpu
+[2026-12-15T04:32:00Z] FAILED zimage-q8-offload-smoke-r1 rc=1 (wall 0.2s)
+[2026-12-15T04:32:00Z] DONE zimage-q8-offload-smoke
+[2026-12-15T04:32:00Z] undervolt re-applied
+[2026-12-15T04:32:16Z] [kromoss-int8-lora8-offload-smoke-r1] try 1 seed 1 prompt 0: --diffusion-model ~/kc-dl-img/kromoss/diffusion_models/kromoss_int8_convrot_OPD-priming.safetensors --vae ~/kc-dl-img/kromoss/vae/flux2-vae_small.safetensors --llm ~/kc-dl-img/kromoss/text_encoder/model.safetensors.index.json --tokenizer ~/kc-dl-img/kromoss/tokenizer/tokenizer.json --lora-model-dir ~/kc-dl-img/kromoss/experimental --tensor-type-rules ^text_encoders\.=q4_K --cfg-scale 1.0 --steps 8 --sampling-method euler --scheduler simple --flow-shift 5 --offload-to-cpu
+~/sdcpp/kc-img.sh: line 50: 343651 Segmentation fault      "$SD" "$@" -W 1024 -H 1024 -s "$i" -p "${P[$k]}${PSUFFIX:-}" -o "$OUT/img/$rt.png" -v < /dev/null > "$OUT/raw/$rt.log" 2>&1
+[2026-12-15T04:32:18Z] FAILED kromoss-int8-lora8-offload-smoke-r1 rc=139 (wall 1.8s)
+[2026-12-15T04:32:33Z] [kromoss-int8-lora8-offload-smoke-r1] try 2 seed 1 prompt 0: --diffusion-model ~/kc-dl-img/kromoss/diffusion_models/kromoss_int8_convrot_OPD-priming.safetensors --vae ~/kc-dl-img/kromoss/vae/flux2-vae_small.safetensors --llm ~/kc-dl-img/kromoss/text_encoder/model.safetensors.index.json --tokenizer ~/kc-dl-img/kromoss/tokenizer/tokenizer.json --lora-model-dir ~/kc-dl-img/kromoss/experimental --tensor-type-rules ^text_encoders\.=q4_K --cfg-scale 1.0 --steps 8 --sampling-method euler --scheduler simple --flow-shift 5 --offload-to-cpu
+~/sdcpp/kc-img.sh: line 50: 344087 Segmentation fault      "$SD" "$@" -W 1024 -H 1024 -s "$i" -p "${P[$k]}${PSUFFIX:-}" -o "$OUT/img/$rt.png" -v < /dev/null > "$OUT/raw/$rt.log" 2>&1
+[2026-12-15T04:32:36Z] FAILED kromoss-int8-lora8-offload-smoke-r1 rc=139 (wall 1.3s)
+[2026-12-15T04:32:36Z] DONE kromoss-int8-lora8-offload-smoke
+[2026-12-15T04:32:36Z] undervolt re-applied

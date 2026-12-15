@@ -1,0 +1,207 @@
+[V] version: stable-diffusion.cpp version unknown, commit bb5af6a --- main.cpp:607
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 5700 XT (RADV NAVI10) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 65536 | int dot: 0 | matrix cores: none
+load_backend: loaded Vulkan backend from ~/sdcpp/rel/libggml-vulkan.so
+load_backend: loaded CPU backend from ~/sdcpp/rel/libggml-cpu-haswell.so
+[V] System Info: 
+   SSE3 = 1 |    SSSE3 = 1 |    AVX = 1 |    AVX2 = 1 |    F16C = 1 |    FMA = 1 |    BMI2 = 1 |    OPENMP = 1 |    REPACK = 1 |  --- main.cpp:608
+[V] parse '~/kc-dl-img/zimage/z-image-dit-repacked.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] Detected model family: Z-Image (z-image-dit-repacked.safetensors) --- generation.cpp:139
+[V] parse '~/kc-dl-img/zimage/z-image-dit-repacked.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[V] Initializing backend: Vulkan0 --- ggml_extend_backend.cpp:563
+[V] Initializing backend: CPU --- ggml_extend_backend.cpp:563
+[V] z_image: num_layers = 30, num_refiner_layers = 2, hidden_size = 3840, num_heads = 30, num_kv_heads = 30, in_channels = 16, out_channels = 16 --- z_image.hpp:118
+[I] flash attention auto: Vulkan0 -> off (probe: normal 2.207 ms, flash 2.143 ms) --- flash_attn.cpp:112
+[W] conv2d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[W] conv3d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[I] Diffusion model weights: 6242.82 MiB --- model_runtime.cpp:506
+[V] parse '~/kc-dl-img/zimage/text_encoder/model.safetensors.index.json' using safetensors index format, prefix = '' --- model_loader.cpp:227
+[V] parse '~/kc-dl-img/zimage/text_encoder/model-00001-of-00003.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:335
+[V] parse '~/kc-dl-img/zimage/text_encoder/model-00002-of-00003.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:335
+[V] parse '~/kc-dl-img/zimage/text_encoder/model-00003-of-00003.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:335
+[V] llm: num_layers = 36, vocab_size = 151936, hidden_size = 2560, intermediate_size = 9728 --- llm.hpp:460
+[I] Conditioner model weights: 4076.43 MiB --- model_runtime.cpp:506
+[V] parse '~/kc-dl-img/zimage/vae/diffusion_pytorch_model.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[V] vae decoder: ch = 128 --- auto_encoder_kl.hpp:529
+[I] VAE weights: 160.00 MiB --- model_runtime.cpp:506
+[V] auto-fit plan: 3 models, 4 phases, 14030.87 MiB RAM for weights --- run_plan.cpp:77
+[V]   Vulkan0: available weight/compute budget 7662.36 MiB --- run_plan.cpp:79
+[V]   load_dit: 6242.82 MiB params, compute Vulkan0, params CPU --- run_plan.cpp:85
+[V]   load_text_encoder: 4076.43 MiB params, compute Vulkan0, params CPU --- run_plan.cpp:85
+[V]   load_vae: 160.00 MiB params, compute Vulkan0, params CPU --- run_plan.cpp:85
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:98
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:98
+[V]   phase sample: load_dit --- run_plan.cpp:98
+[V]   phase vae_decode: load_vae --- run_plan.cpp:98
+[V] parse '<|im_start|>user\nStill life of a ceramic bowl of lemons and a glass carafe on a wooden table beside a window, soft daylight, oil painting<|im_end|>\n<|im_start|>assistant\n' to [['<|im_start|>user\n', 1], ['Still life of a ceramic bowl of lemons and a glass carafe on a wooden table beside a window, soft daylight, oil painting', 1], ['<|im_end|>\n<|im_start|>assistant\n', 1], ] --- llm_conditioner.cpp:344
+[V] split prompt "<|im_start|>user\n" to 3 tokens ["<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "Still life of a ceramic bowl of lemons and a glass carafe on a wooden table beside a window, soft daylight, oil painting" to 27 tokens ["Still", "Ġlife", "Ġof", "Ġa", "Ġceramic", "Ġbowl", "Ġof", "Ġle", "mons", "Ġand", "Ġa", "Ġglass", "Ġcar", "afe", "Ġon", "Ġa", "Ġwooden", "Ġtable", "Ġbeside", "Ġa", "Ġwindow", ",", "Ġsoft", "Ġdaylight", ",", "Ġoil", "Ġpainting", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n" to 5 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] qwen3 build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:693
+[I] loading 174/174 tensors from ~/kc-dl-img/zimage/text_encoder/model-00001-of-00003.safetensors --- model_loader.cpp:1256
+  |#                                                 |   3/386 -   0.00MB/s[K  |##                                                |  11/386 -  24.93MB/s[K  |##                                                |  14/386 -  74.85MB/s[K  |##                                                |  15/386 -  83.22MB/s[K  |###                                               |  16/386 - 121.74MB/s[K  |###                                               |  22/386 - 197.32MB/s[K  |####                                              |  27/386 - 264.16MB/s[K  |#####                                             |  33/386 - 278.20MB/s[K  |#####                                             |  33/386 - 243.46MB/s[K  |#####                                             |  37/386 - 241.42MB/s[K  |######                                            |  42/386 - 288.48MB/s[K  |######                                            |  44/386 - 264.55MB/s[K  |#######                                           |  47/386 - 252.93MB/s[K  |#######                                           |  53/386 - 295.83MB/s[K  |########                                          |  55/386 - 276.51MB/s[K  |########                                          |  55/386 - 258.09MB/s[K  |#########                                         |  64/386 - 300.52MB/s[K  |#########                                         |  66/386 - 284.33MB/s[K  |#########                                         |  66/386 - 268.54MB/s[K  |##########                                        |  71/386 - 278.67MB/s[K  |##########                                        |  77/386 - 289.73MB/s[K  |##########                                        |  77/386 - 275.94MB/s[K  |###########                                       |  83/386 - 295.20MB/s[K  |############                                      |  86/386 - 293.78MB/s[K  |############                                      |  88/386 - 282.59MB/s[K  |#############                                     |  93/386 - 288.79MB/s[K  |#############                                     |  96/386 - 287.72MB/s[K  |#############                                     |  99/386 - 286.79MB/s[K  |##############                                    | 104/386 - 292.17MB/s[K  |##############                                    | 107/386 - 291.14MB/s[K  |##############                                    | 107/386 - 281.45MB/s[K  |###############                                   | 115/386 - 302.59MB/s[K  |################                                  | 118/386 - 293.88MB/s[K  |################                                  | 119/386 - 288.01MB/s[K  |#################                                 | 126/386 - 297.18MB/s[K  |#################                                 | 129/386 - 296.19MB/s[K  |#################                                 | 129/386 - 287.89MB/s[K  |##################                                | 134/386 - 292.61MB/s[K  |###################                               | 140/386 - 297.98MB/s[K  |####################                              | 149/386 - 314.36MB/s[K  |####################                              | 151/386 - 307.13MB/s[K  |####################                              | 152/386 - 301.98MB/s[K  |#####################                             | 160/386 - 314.71MB/s[K  |#####################                             | 162/386 - 307.98MB/s[K  |#######################                           | 170/386 - 316.88MB/s[K  |#######################                           | 173/386 - 315.67MB/s[K  |#######################                           | 174/386 - 394.50MB/s[K
+[I] loading 212/219 tensors from ~/kc-dl-img/zimage/text_encoder/model-00002-of-00003.safetensors --- model_loader.cpp:1256
+  |########################                          | 179/386 - 394.50MB/s[K  |#########################                         | 187/386 - 386.93MB/s[K  |#########################                         | 191/386 - 383.64MB/s[K  |#########################                         | 191/386 - 376.10MB/s[K  |##########################                        | 195/386 - 378.01MB/s[K  |##########################                        | 199/386 - 380.32MB/s[K  |###########################                       | 207/386 - 386.25MB/s[K  |############################                      | 210/386 - 384.00MB/s[K  |############################                      | 214/386 - 381.01MB/s[K  |#############################                     | 221/386 - 387.28MB/s[K  |##############################                    | 224/386 - 385.09MB/s[K  |##############################                    | 229/386 - 385.95MB/s[K  |###############################                   | 235/386 - 388.28MB/s[K  |################################                  | 242/386 - 389.46MB/s[K  |################################                  | 243/386 - 387.01MB/s[K  |################################                  | 247/386 - 384.43MB/s[K  |#################################                 | 254/386 - 389.96MB/s[K  |##################################                | 257/386 - 387.96MB/s[K  |###################################               | 265/386 - 392.70MB/s[K  |###################################               | 267/386 - 387.20MB/s[K  |####################################              | 275/386 - 391.81MB/s[K  |####################################              | 276/386 - 389.57MB/s[K  |#####################################             | 283/386 - 390.62MB/s[K  |######################################            | 287/386 - 392.13MB/s[K  |#######################################           | 295/386 - 396.41MB/s[K  |#######################################           | 298/386 - 394.58MB/s[K  |#######################################           | 301/386 - 392.79MB/s[K  |########################################          | 308/386 - 393.72MB/s[K  |#########################################         | 312/386 - 395.12MB/s[K  |##########################################        | 319/386 - 396.00MB/s[K  |##########################################        | 323/386 - 395.54MB/s[K  |###########################################       | 327/386 - 394.81MB/s[K  |###########################################       | 331/386 - 396.13MB/s[K  |############################################      | 338/386 - 398.65MB/s[K  |#############################################     | 342/386 - 398.20MB/s[K  |#############################################     | 346/386 - 397.77MB/s[K  |##############################################    | 350/386 - 397.03MB/s[K  |##############################################    | 355/386 - 398.25MB/s[K  |###############################################   | 361/386 - 398.99MB/s[K  |################################################  | 364/386 - 397.42MB/s[K  |################################################  | 368/386 - 395.46MB/s[K  |################################################# | 374/386 - 399.03MB/s[K  |################################################# | 378/386 - 397.79MB/s[K  |##################################################| 385/386 - 398.50MB/s[K  |##################################################| 386/386 - 401.12MB/s[K
+[I] loading tensors completed, taking 18.65s (read: 13.46s, memcpy: 0.00s, convert: 4.72s, copy_to_backend: 0.00s) --- model_loader.cpp:1520
+[V] weight residency prepared params backend buffers (3974.14 MB, 386 tensors, 1 blocks, RAM) on CPU --- residency.cpp:397
+[V] model prefetch: queued 358.89 MiB in 9 batches for phase 3 (4920.55 MiB budget) --- prefetcher.cpp:185
+[V] weight residency staged compute params (3974.14 MB, 386 tensors, 4 blocks) to Vulkan0, taking 1.12s --- residency.cpp:816
+[V] qwen3 compute buffer size: 3.29 MB(VRAM) on Vulkan0 (peak across 1 segment) --- execution_engine.cpp:850
+[V] qwen3 compute buffer size: 0.02 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:850
+[V] conditioning cache stored (1/4) --- conditioning_cache.h:131
+[V] free compute buffer: 3.29 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 0.02 MB(RAM) on CPU --- compute_workspace.cpp:387
+[I] encode_prompt completed in 19.88 s --- executor.cpp:22
+[V] parse '<|im_start|>user\n<|im_end|>\n<|im_start|>assistant\n' to [['<|im_start|>user\n', 1], ['<|im_end|>\n<|im_start|>assistant\n', 1], ] --- llm_conditioner.cpp:344
+[V] split prompt "<|im_start|>user\n" to 3 tokens ["<|im_start|>", "user", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n" to 5 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", ] --- bpe_tokenizer.cpp:245
+[V] qwen3 build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:693
+[V] free compute buffer: 0.08 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 0.00 MB(RAM) on CPU --- compute_workspace.cpp:387
+[V] qwen3 compute buffer size: 0.75 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] qwen3 compute buffer size: 0.01 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] qwen3 segmented execution (first graph, 36 segments), 0.00 MiB read from model files, 3974.14 MiB uploaded --- run_events.cpp:58
+[V] conditioning cache stored (2/4) --- conditioning_cache.h:131
+[V] free compute buffer: 0.75 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 0.01 MB(RAM) on CPU --- compute_workspace.cpp:387
+[I] encode_prompt completed in 854.78 ms --- executor.cpp:22
+[I] running in FLOW mode --- denoising_parameterization.cpp:67
+[I] get_sigmas with discrete scheduler --- denoiser.hpp:1131
+[I] sampling started: method=euler, steps=28 --- sampling.cpp:59
+[V] z_image build cached graph cut plan done (taking 2 ms) --- ggml_graph_cut.cpp:693
+[V] model prefetch: phase 3 summary: queued 358.89 MiB, completed 208.67 MiB, incomplete 150.22 MiB --- prefetcher.cpp:209
+[V] model prefetch: queued 94.57 MiB in 1 batch for phase 4 (6034.72 MiB budget) --- prefetcher.cpp:185
+[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image segmented execution (first graph, 36 segments), 11276.77 MiB read from model files, 6242.81 MiB uploaded --- run_events.cpp:58
+[V] z_image build cached graph cut plan done (taking 2 ms) --- ggml_graph_cut.cpp:693
+[V] free compute buffer: 2350.23 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 5.41 MB(RAM) on CPU --- compute_workspace.cpp:387
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.11 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |=>                                                |  1/28 -  56.85s/it - ETA 25:34[K[V] z_image build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:693
+[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |===>                                              |  2/28 -  17.46s/it - ETA 16:05[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |=====>                                            |  3/28 -  17.55s/it - ETA 12:45[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |=======>                                          |  4/28 -  17.36s/it - ETA 10:55[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |========>                                         |  5/28 -  17.38s/it - ETA 09:42[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |==========>                                       |  6/28 -  17.38s/it - ETA 08:47[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |============>                                     |  7/28 -  17.38s/it - ETA 08:04[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |==============>                                   |  8/28 -  17.38s/it - ETA 07:26[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |================>                                 |  9/28 -  17.39s/it - ETA 06:54[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |=================>                                | 10/28 -  17.40s/it - ETA 06:24[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |===================>                              | 11/28 -  17.40s/it - ETA 05:56[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |=====================>                            | 12/28 -  17.93s/it - ETA 05:31[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |=======================>                          | 13/28 -  18.14s/it - ETA 05:08[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |=========================>                        | 14/28 -  17.39s/it - ETA 04:44[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |==========================>                       | 15/28 -  17.59s/it - ETA 04:21[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |============================>                     | 16/28 -  17.41s/it - ETA 03:59[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |==============================>                   | 17/28 -  17.40s/it - ETA 03:37[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |================================>                 | 18/28 -  17.40s/it - ETA 03:16[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |=================================>                | 19/28 -  17.39s/it - ETA 02:56[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |===================================>              | 20/28 -  17.40s/it - ETA 02:35[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |=====================================>            | 21/28 -  17.39s/it - ETA 02:15[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |=======================================>          | 22/28 -  17.38s/it - ETA 01:55[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |=========================================>        | 23/28 -  17.39s/it - ETA 01:35[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |==========================================>       | 24/28 -  17.39s/it - ETA 01:16[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |============================================>     | 25/28 -  17.38s/it - ETA 00:57[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |==============================================>   | 26/28 -  17.38s/it - ETA 00:37[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |================================================> | 27/28 -  17.45s/it - ETA 00:18[K[V] z_image compute buffer size: 4274.07 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 4329.21 MB(VRAM) on Vulkan0 (peak across 36 segments) --- execution_engine.cpp:850
+[V] z_image compute buffer size: 5.41 MB(RAM) on CPU (peak across 36 segments) --- execution_engine.cpp:850
+  |==================================================| 28/28 -  18.05s/it[K
+[V] free compute buffer: 2317.03 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 5.41 MB(RAM) on CPU --- compute_workspace.cpp:387
+[I] sample completed in 528.79 s --- executor.cpp:22
+[V] vae build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:693
+[V] model prefetch: phase 4 summary: queued 94.57 MiB, completed 94.57 MiB, incomplete 0.00 MiB --- prefetcher.cpp:209
+[V] weight residency staged compute params ( 94.57 MB, 138 tensors, 1 blocks) to Vulkan0, taking 0.11s --- residency.cpp:816
+[W] ggml: ggml_vulkan: Failed to allocate pinned memory
+[V] vae compute buffer size: 5845.50 MB(VRAM) on Vulkan0 (peak across 1 segment) --- execution_engine.cpp:850
+[V] vae compute buffer size: 5635.26 MB(RAM) on CPU (peak across 1 segment) --- execution_engine.cpp:850
+[V] free compute buffer: 5845.50 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 5635.26 MB(RAM) on CPU --- compute_workspace.cpp:387
+[I] vae_decode completed in 27.12 s --- executor.cpp:22
+[I] DGL execution completed in 577.31 s --- executor.cpp:22
+[I] save result image 0 to '~/bench/img-2026-12-15/img/zimage-q8-28step-offload-r2.png' (success) --- main.cpp:481
+[I] 1/1 images saved --- main.cpp:557

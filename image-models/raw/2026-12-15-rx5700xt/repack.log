@@ -1,0 +1,4 @@
+prefix-model: 759 tensors in 4 shard(s) -> 759 tensors, 16785390048 data bytes, sha256 7dc6257d0c793c708aeb2bb0d94d403815283294dcd12130f5846c9d5f9e7ce4  qwen3.5-9b-te-repacked.safetensors
+zimage: 521 tensors in 2 shard(s) -> 453 tensors, 12309817472 data bytes, sha256 dc8d9799b2ab9297b840b45eaffb66ceebafbf031890aab6c06c27bb9dccd585  z-image-dit-repacked.safetensors
+drop-visual: 759 tensors in 1 shard(s) -> 426 tensors, 15873369088 data bytes, sha256 3788d0bf97ab3efacb3f47a429281e5f002b0486ead608473855458be09ce6a9  qwen3.5-9b-te-textonly.safetensors
+bf62a24377c9c56f12527c4a65fb572df38d66f1b069f13dd9880dafb3b0ce58  qwen3.5-9b-te-textonly-q4_K.gguf

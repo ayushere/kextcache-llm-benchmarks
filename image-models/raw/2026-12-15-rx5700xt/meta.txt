@@ -1,0 +1,18 @@
+date: 2026-12-15T04:18:28Z
+kernel: 7.3.4+deb13-amd64
+mesa: 26.1.6-1~bpo13+1
+sd.cpp: stable-diffusion.cpp version unknown, commit bb5af6a, release zip sha256 9ef7ac5041f41d8d18a0b850105db188912d06b6b95c58d70c22b5e6e2d28750
+cpu: Intel(R) Core(TM) i5-9400F CPU @ 2.90GHz (6 vCPU)
+ram: 15925 MiB, swap: 0 MiB
+card: 0x1da2:0xe426 vbios 113-1E4260U-O4E, vram_total 8176 MiB
+OD_SCLK:
+0: 800Mhz
+1: 2000Mhz
+OD_MCLK:
+1: 875MHz
+OD_VDDC_CURVE:
+0: 800MHz 719mV
+1: 1434MHz 798mV
+2: 2000MHz 1100mV
+power1_cap: 195 W
+idle: vram_mib 11 gtt_mib 11

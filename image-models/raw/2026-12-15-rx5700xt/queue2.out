@@ -1,0 +1,4 @@
+[2026-12-15T04:35:42Z] [klein4b-bf16-offload-vaetile-r2] try 1 seed 2 prompt 1: --diffusion-model ~/kc-dl-img/klein/flux-2-klein-4b.safetensors --vae ~/kc-dl-img/klein/vae/diffusion_pytorch_model.safetensors --llm ~/kc-dl-img/klein/text_encoder/model.safetensors.index.json --cfg-scale 1.0 --steps 4 --offload-to-cpu --vae-tiling
+[2026-12-15T04:36:43Z] ok klein4b-bf16-offload-vaetile-r2 wall 59.5s vram 7502 gtt 898 rss 7762
+[2026-12-15T04:36:43Z] DONE klein4b-bf16-offload-vaetile
+[2026-12-15T04:36:43Z] undervolt re-applied

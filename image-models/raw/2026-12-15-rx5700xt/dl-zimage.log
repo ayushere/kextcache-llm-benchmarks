@@ -1,0 +1,12 @@
+ok README.md (0.00 GB) gitsha1 verified
+ok transformer/config.json (0.00 GB) gitsha1 verified
+ok transformer/diffusion_pytorch_model.safetensors.index.json (0.00 GB) gitsha1 verified
+ok transformer/diffusion_pytorch_model-00001-of-00002.safetensors (9.97 GB) sha256 verified
+ok transformer/diffusion_pytorch_model-00002-of-00002.safetensors (2.34 GB) sha256 verified
+ok text_encoder/config.json (0.00 GB) gitsha1 verified
+ok text_encoder/model.safetensors.index.json (0.00 GB) gitsha1 verified
+ok text_encoder/model-00001-of-00003.safetensors (3.96 GB) sha256 verified
+ok text_encoder/model-00002-of-00003.safetensors (3.99 GB) sha256 verified
+ok text_encoder/model-00003-of-00003.safetensors (0.10 GB) sha256 verified
+ok vae/config.json (0.00 GB) gitsha1 verified
+ok vae/diffusion_pytorch_model.safetensors (0.17 GB) sha256 verified

@@ -1,0 +1,53 @@
+[V] version: stable-diffusion.cpp version unknown, commit bb5af6a --- main.cpp:607
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 5700 XT (RADV NAVI10) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 65536 | int dot: 0 | matrix cores: none
+load_backend: loaded Vulkan backend from ~/sdcpp/rel/libggml-vulkan.so
+load_backend: loaded CPU backend from ~/sdcpp/rel/libggml-cpu-haswell.so
+[V] System Info: 
+   SSE3 = 1 |    SSSE3 = 1 |    AVX = 1 |    AVX2 = 1 |    F16C = 1 |    FMA = 1 |    BMI2 = 1 |    OPENMP = 1 |    REPACK = 1 |  --- main.cpp:608
+[V] parse '~/kc-dl-img/kromoss/diffusion_models/kromoss_int8_convrot_OPD-priming.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] Detected model family: MOSS-Image (kromoss_int8_convrot_OPD-priming.safetensors) --- generation.cpp:139
+[V] parse '~/kc-dl-img/kromoss/diffusion_models/kromoss_int8_convrot_OPD-priming.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[V] Initializing backend: Vulkan0 --- ggml_extend_backend.cpp:563
+[V] Initializing backend: CPU --- ggml_extend_backend.cpp:563
+[V] moss_image: dim = 3072, ffn_dim = 8192, depth = 42, head_dim = 128 --- moss_image.hpp:51
+[I] flash attention auto: Vulkan0 -> on (probe: normal 2.326 ms, flash 2.122 ms) --- flash_attn.cpp:112
+[W] conv2d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[W] conv3d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[I] Diffusion model weights: 5163.55 MiB --- model_runtime.cpp:506
+[V] parse '~/kc-dl-img/kromoss/qwen3.5-9b-te-textonly.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[V] llm: num_layers = 32, vocab_size = 248320, hidden_size = 4096, intermediate_size = 12288 --- llm.hpp:460
+[W] no vision weights detected, vision disabled --- llm.hpp:466
+[I] using external tokenizer (main): ~/kc-dl-img/kromoss/tokenizer/tokenizer.json --- tokenizer_config.cpp:65
+[I] Conditioner model weights: 15140.05 MiB --- model_runtime.cpp:506
+[V] parse '~/kc-dl-img/kromoss/vae/flux2-vae_small.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] using VAE for encoding / decoding --- component_builders.cpp:187
+[V] vae decoder: ch = 96 --- auto_encoder_kl.hpp:529
+[I] VAE weights: 122.20 MiB --- model_runtime.cpp:506
+[V] auto-fit plan: 3 models, 3 phases, 13926.71 MiB RAM for weights --- run_plan.cpp:77
+[V]   Vulkan0: available weight/compute budget 7662.36 MiB --- run_plan.cpp:79
+[V]   load_dit: 5163.55 MiB params, compute Vulkan0, params CPU --- run_plan.cpp:85
+[V]   load_text_encoder: 15140.05 MiB params, compute Vulkan0, params CPU --- run_plan.cpp:85
+[V]   load_vae: 122.20 MiB params, compute Vulkan0, params CPU --- run_plan.cpp:85
+[V]   phase encode_prompt: load_text_encoder --- run_plan.cpp:98
+[V]   phase sample: load_dit --- run_plan.cpp:98
+[V]   phase vae_decode: load_vae --- run_plan.cpp:98
+[V] parse '<|im_start|>user\na mountain lake<|im_end|>\n<|im_start|>assistant\n<think>\n' to [['<|im_start|>user\n', 1], ['a mountain lake', 1], ['<|im_end|>\n<|im_start|>assistant\n<think>\n', 1], ] --- llm_conditioner.cpp:344
+[V] split prompt "<|im_start|>user\n" to 3 tokens ["<|im_start|>", "user", "Ċ", ] --- hf_tokenizer.cpp:739
+[V] split prompt "a mountain lake" to 3 tokens ["a", "Ġmountain", "Ġlake", ] --- hf_tokenizer.cpp:739
+[V] split prompt "<|im_end|>\n<|im_start|>assistant\n<think>\n" to 7 tokens ["<|im_end|>", "Ċ", "<|im_start|>", "assistant", "Ċ", "<think>", "Ċ", ] --- hf_tokenizer.cpp:739
+[V] qwen3.5 build cached graph cut plan done (taking 1 ms) --- ggml_graph_cut.cpp:693
+[V] model prefetch: queued 5163.55 MiB in 11 batches for phase 2 (6003.63 MiB budget) --- prefetcher.cpp:185
+[V] free compute buffer: 0.20 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 0.00 MB(RAM) on CPU --- compute_workspace.cpp:387
+[V] weight residency evicted 96.00 MiB of weight storage from RAM --- residency_reclaim.cpp:234
+[V] weight residency evicted 0.66 MiB of weight storage from RAM --- residency_reclaim.cpp:234
+[V] weight residency evicted 1940.00 MiB of weight storage from RAM --- residency_reclaim.cpp:234
+[V] qwen3.5 compute buffer size: 5.53 MB(VRAM) on Vulkan0 (peak across 34 segments) --- execution_engine.cpp:850
+[V] qwen3.5 compute buffer size: 0.01 MB(RAM) on CPU (peak across 34 segments) --- execution_engine.cpp:850
+[V] qwen3.5 segmented execution (first graph, 34 segments), 15148.14 MiB read from model files, 15140.05 MiB uploaded --- run_events.cpp:58
+[V] conditioning cache stored (1/4) --- conditioning_cache.h:131
+[V] free compute buffer: 5.53 MB(VRAM) on Vulkan0 --- compute_workspace.cpp:387
+[V] free compute buffer: 0.01 MB(RAM) on CPU --- compute_workspace.cpp:387
+[I] encode_prompt completed in 33.32 s --- executor.cpp:22
+corrupted double-linked list

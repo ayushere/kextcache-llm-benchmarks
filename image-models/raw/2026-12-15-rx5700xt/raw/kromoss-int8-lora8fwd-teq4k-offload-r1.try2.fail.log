@@ -1,0 +1,22 @@
+[V] version: stable-diffusion.cpp version unknown, commit bb5af6a --- main.cpp:607
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 5700 XT (RADV NAVI10) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 65536 | int dot: 0 | matrix cores: none
+load_backend: loaded Vulkan backend from ~/sdcpp/rel/libggml-vulkan.so
+load_backend: loaded CPU backend from ~/sdcpp/rel/libggml-cpu-haswell.so
+[V] System Info: 
+   SSE3 = 1 |    SSSE3 = 1 |    AVX = 1 |    AVX2 = 1 |    F16C = 1 |    FMA = 1 |    BMI2 = 1 |    OPENMP = 1 |    REPACK = 1 |  --- main.cpp:608
+[V] parse '~/kc-dl-img/kromoss/diffusion_models/kromoss_int8_convrot_OPD-priming.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[I] Detected model family: MOSS-Image (kromoss_int8_convrot_OPD-priming.safetensors) --- generation.cpp:139
+[V] parse '~/kc-dl-img/kromoss/experimental/opd-priming-8-steps-dmd-lora_cfg-static_46000.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[V] parse '~/kc-dl-img/kromoss/diffusion_models/kromoss_int8_convrot_OPD-priming.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:230
+[V] Initializing backend: Vulkan0 --- ggml_extend_backend.cpp:563
+[V] Initializing backend: CPU --- ggml_extend_backend.cpp:563
+[V] moss_image: dim = 3072, ffn_dim = 8192, depth = 42, head_dim = 128 --- moss_image.hpp:51
+[I] flash attention auto: Vulkan0 -> on (probe: normal 2.230 ms, flash 2.082 ms) --- flash_attn.cpp:112
+[W] conv2d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[W] conv3d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[I] Diffusion model weights: 5163.55 MiB --- model_runtime.cpp:506
+[V] parse '~/kc-dl-img/kromoss/qwen3.5-9b-te-textonly-q4_K.gguf' using gguf format, prefix = '' --- model_loader.cpp:224
+[V] GGUF v3, tensor_count=426, metadata_kv_count=2 --- gguf_reader_ext.h:224
+[V] llm: num_layers = 32, vocab_size = 248320, hidden_size = 4096, intermediate_size = 12288 --- llm.hpp:460
+[W] no vision weights detected, vision disabled --- llm.hpp:466

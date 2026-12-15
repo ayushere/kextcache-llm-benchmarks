@@ -1,0 +1,56 @@
+[V] version: stable-diffusion.cpp version unknown, commit bb5af6a --- main.cpp:607
+ggml_vulkan: Found 1 Vulkan devices:
+ggml_vulkan: 0 = AMD Radeon RX 5700 XT (RADV NAVI10) (radv) | uma: 0 | rebar: 0 | fp16: 1 | bf16: 0 | fp4: 0 | warp size: 32 | shared memory: 65536 | int dot: 0 | matrix cores: none
+load_backend: loaded Vulkan backend from ~/sdcpp/rel/libggml-vulkan.so
+load_backend: loaded CPU backend from ~/sdcpp/rel/libggml-cpu-haswell.so
+[V] System Info: 
+   SSE3 = 1 |    SSSE3 = 1 |    AVX = 1 |    AVX2 = 1 |    F16C = 1 |    FMA = 1 |    BMI2 = 1 |    OPENMP = 1 |    REPACK = 1 |  --- main.cpp:608
+[V] parse '~/kc-dl-img/zimage/transformer/diffusion_pytorch_model.safetensors.index.json' using safetensors index format, prefix = '' --- model_loader.cpp:227
+[V] parse '~/kc-dl-img/zimage/transformer/diffusion_pytorch_model-00001-of-00002.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:335
+[V] parse '~/kc-dl-img/zimage/transformer/diffusion_pytorch_model-00002-of-00002.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:335
+[I] Detected model family: Z-Image (diffusion_pytorch_model.safetensors.index.json) --- generation.cpp:139
+[V] parse '~/kc-dl-img/zimage/transformer/diffusion_pytorch_model.safetensors.index.json' using safetensors index format, prefix = '' --- model_loader.cpp:227
+[V] parse '~/kc-dl-img/zimage/transformer/diffusion_pytorch_model-00001-of-00002.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:335
+[V] parse '~/kc-dl-img/zimage/transformer/diffusion_pytorch_model-00002-of-00002.safetensors' using safetensors format, prefix = '' --- model_loader.cpp:335
+[V] Initializing backend: Vulkan0 --- ggml_extend_backend.cpp:563
+[V] Initializing backend: CPU --- ggml_extend_backend.cpp:563
+[V] z_image: num_layers = 30, num_refiner_layers = 2, hidden_size = 3840, num_heads = 30, num_kv_heads = 1, in_channels = 16, out_channels = 16 --- z_image.hpp:118
+[I] flash attention auto: Vulkan0 -> on (probe: normal 2.242 ms, flash 2.048 ms) --- flash_attn.cpp:112
+[W] conv2d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[W] conv3d direct auto: Vulkan0 -> off (probe output check failed) --- conv_direct.cpp:79
+[E] invalid tensor part 'model.diffusion_model.context_refiner.0.attention.qkv.weight.1' for 'model.diffusion_model.context_refiner.0.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.context_refiner.1.attention.qkv.weight.1' for 'model.diffusion_model.context_refiner.1.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.0.attention.qkv.weight.1' for 'model.diffusion_model.layers.0.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.1.attention.qkv.weight.1' for 'model.diffusion_model.layers.1.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.10.attention.qkv.weight.1' for 'model.diffusion_model.layers.10.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.11.attention.qkv.weight.1' for 'model.diffusion_model.layers.11.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.12.attention.qkv.weight.1' for 'model.diffusion_model.layers.12.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.13.attention.qkv.weight.1' for 'model.diffusion_model.layers.13.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.14.attention.qkv.weight.1' for 'model.diffusion_model.layers.14.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.15.attention.qkv.weight.1' for 'model.diffusion_model.layers.15.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.16.attention.qkv.weight.1' for 'model.diffusion_model.layers.16.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.17.attention.qkv.weight.1' for 'model.diffusion_model.layers.17.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.18.attention.qkv.weight.1' for 'model.diffusion_model.layers.18.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.19.attention.qkv.weight.1' for 'model.diffusion_model.layers.19.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.2.attention.qkv.weight.1' for 'model.diffusion_model.layers.2.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.20.attention.qkv.weight.1' for 'model.diffusion_model.layers.20.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.21.attention.qkv.weight.1' for 'model.diffusion_model.layers.21.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.22.attention.qkv.weight.1' for 'model.diffusion_model.layers.22.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.23.attention.qkv.weight.1' for 'model.diffusion_model.layers.23.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.24.attention.qkv.weight.1' for 'model.diffusion_model.layers.24.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.25.attention.qkv.weight.1' for 'model.diffusion_model.layers.25.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.26.attention.qkv.weight.1' for 'model.diffusion_model.layers.26.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.27.attention.qkv.weight.1' for 'model.diffusion_model.layers.27.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.28.attention.qkv.weight.1' for 'model.diffusion_model.layers.28.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.29.attention.qkv.weight.1' for 'model.diffusion_model.layers.29.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.3.attention.qkv.weight.1' for 'model.diffusion_model.layers.3.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.4.attention.qkv.weight.1' for 'model.diffusion_model.layers.4.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.5.attention.qkv.weight.1' for 'model.diffusion_model.layers.5.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.6.attention.qkv.weight.1' for 'model.diffusion_model.layers.6.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.7.attention.qkv.weight.1' for 'model.diffusion_model.layers.7.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.8.attention.qkv.weight.1' for 'model.diffusion_model.layers.8.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.layers.9.attention.qkv.weight.1' for 'model.diffusion_model.layers.9.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.noise_refiner.0.attention.qkv.weight.1' for 'model.diffusion_model.noise_refiner.0.attention.qkv.weight' --- residency.cpp:917
+[E] invalid tensor part 'model.diffusion_model.noise_refiner.1.attention.qkv.weight.1' for 'model.diffusion_model.noise_refiner.1.attention.qkv.weight' --- residency.cpp:917
+[E] model metadata validation failed --- model_runtime.cpp:497
+[E] generate failed: line 38, column 18: cannot load component from '~/kc-dl-img/zimage/transformer/diffusion_pytorch_model.safetensors.index.json' --- main.cpp:835
