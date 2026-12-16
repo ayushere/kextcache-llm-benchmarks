@@ -86,6 +86,12 @@ Over-refusal (`refusal/refusal.sh`): each model is served with `llama-server -ng
 - The refusal classifier is a prefix heuristic over 20 probes. It can miss an oddly worded refusal. Every reply is kept so you can re-score it. It says nothing about how a model handles genuinely harmful requests.
 - In every refusal run, llama-server logged "Flash Attention over K/V rows not supported, set to disabled" and ran without flash attention, so `mean_tg_tps` in `data/refusal.csv` is not directly comparable with `tg_tps` in the speed CSVs. The llama-bench runs did not log this.
 
+## Related on kextcache.com
+
+- [Local LLM benchmarks](https://kextcache.com/local-llm-benchmarks/): the tables and charts built from this data.
+- [llama.cpp vs Ollama](https://kextcache.com/llama-cpp-vs-ollama/): the same GGUF files through both engines on this RX 5700 XT.
+- [One shared memory for Claude Code, Codex and Hermes](https://kextcache.com/hindsight-ai-memory-setup-guide/): this card also ran the local model (Qwen2.5 7B Q4_K_M via llama.cpp) behind a self-hosted Hindsight memory server, with retain and reflect timings against a cloud model.
+
 ## Contribute a run
 
 Runs from other GPUs are welcome, especially at the same settings so they compare with ours.
